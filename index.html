@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정부 지원 국내여행 정보 모음</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --ink:#1c2430; --mute:#5d6b7c; --line:#e3e8ef; --brand:#1f6feb; --ok:#14804a; --ok-bg:#e3f6ec; --end:#6b7685; --end-bg:#eceff3; --chk:#9a5b00; --chk-bg:#fff1d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1f6feb,#0b3d91); color:#fff; padding:48px 20px 40px; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header h1 { margin:0 0 8px; font-size:1.9rem; }
+  header p { margin:0; opacity:.9; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 16px; }
+  .filters button { border:1px solid var(--line); background:var(--card); padding:8px 16px; border-radius:999px; cursor:pointer; font-size:.95rem; color:var(--ink); }
+  .filters button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .card h2 { margin:0; font-size:1.1rem; }
+  .badge { align-self:flex-start; font-size:.78rem; font-weight:600; padding:3px 10px; border-radius:999px; }
+  .badge.on { color:var(--ok); background:var(--ok-bg); }
+  .badge.end { color:var(--end); background:var(--end-bg); }
+  .badge.chk { color:var(--chk); background:var(--chk-bg); }
+  dl { margin:0; display:grid; grid-template-columns:64px 1fr; gap:4px 8px; font-size:.92rem; }
+  dt { color:var(--mute); }
+  dd { margin:0; }
+  .card a { margin-top:auto; color:var(--brand); font-size:.9rem; text-decoration:none; }
+  .card a:hover { text-decoration:underline; }
+  .note { margin:32px 0 48px; padding:16px 18px; background:var(--chk-bg); border-radius:12px; font-size:.9rem; color:#5a3a00; }
+  footer { text-align:center; color:var(--mute); font-size:.85rem; padding-bottom:40px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>정부 지원 국내여행 정보 모음</h1>
+    <p>문화체육관광부·한국관광공사 등의 여행 지원 사업을 한곳에 정리했습니다. (기준일: 2026-12-21)</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">전체</button>
+    <button data-f="on">이용 가능</button>
+    <button data-f="chk">확인 필요</button>
+    <button data-f="end">종료</button>
+  </div>
+
+  <section class="grid" id="grid">
+    <article class="card" data-s="on">
+      <span class="badge on">상시 이용</span>
+      <h2>문화누리카드 (여행이용권)</h2>
+      <dl>
+        <dt>혜택</dt><dd>1인당 연 15만 원 (생애주기별 1만 원 추가). 국내 여행, 공연, 스포츠 관람 등에 사용</dd>
+        <dt>대상</dt><dd>기초생활수급자·차상위계층 등 취약계층</dd>
+        <dt>문의</dt><dd>1544-3412</dd>
+      </dl>
+      <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1662/1-1-2-4/parsed/content.view.html" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="chk">
+      <span class="badge chk">12/31 사용 기한</span>
+      <h2>근로자 휴가지원사업</h2>
+      <dl>
+        <dt>혜택</dt><dd>근로자 20만 원 + 기업 10만 원 + 정부 10만 원 = 여행 포인트 40만 원</dd>
+        <dt>사용</dt><dd>'휴가샵'에서 숙박·교통·입장권 등. 2026년 적립분은 12월 31일까지</dd>
+        <dt>대상</dt><dd>참여 기업 근로자 (기업 단위 신청, 선착순 모집은 마감). 2027년 확대 보도 있음</dd>
+      </dl>
+      <a href="https://www.tossbank.com/articles/work-20-to-40-trip" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="chk">
+      <span class="badge chk">운영 여부 확인</span>
+      <h2>반값여행 (지역사랑 휴가지원)</h2>
+      <dl>
+        <dt>혜택</dt><dd>인구감소지역 여행 시 지출 경비의 50%를 지역화폐로 환급</dd>
+        <dt>기간</dt><dd>2026년 4월부터 시범 지역별로 순차 운영. 환급분은 12월 31일까지 사용</dd>
+        <dt>비고</dt><dd>현재 신청 가능 여부는 확인되지 않음</dd>
+      </dl>
+      <a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1309452_1118.html" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="end">
+      <span class="badge end">종료 (2026.9.22~11.8)</span>
+      <h2>숙박세일페스타 가을편</h2>
+      <dl>
+        <dt>혜택</dt><dd>7만 원 이상 숙박 3만 원, 2~7만 원 미만 2만 원 할인쿠폰</dd>
+        <dt>대상</dt><dd>비수도권 숙박시설 (서울·경기·인천·세종·충북 제외)</dd>
+      </dl>
+      <a href="https://www.tossbank.com/articles/fall-hotel-festa" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="end">
+      <span class="badge end">종료 (2026.10.1~11.30)</span>
+      <h2>여행가는 가을</h2>
+      <dl>
+        <dt>혜택</dt><dd>교통·숙박·캠핑장·여행상품 할인 캠페인, 열차 운임 환급 이벤트 등</dd>
+        <dt>주관</dt><dd>문화체육관광부·한국관광공사</dd>
+      </dl>
+      <a href="https://www.heraldk.com/article/2026091418001445229" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="end">
+      <span class="badge end">종료 (2026.6.11~7.31)</span>
+      <h2>숙박세일페스타 여름편</h2>
+      <dl>
+        <dt>혜택</dt><dd>숙박 할인쿠폰 (최대 7만 원 안내 기사 있음)</dd>
+        <dt>대상</dt><dd>비수도권 인구감소지역 85개 지자체</dd>
+      </dl>
+      <a href="https://www.ddaily.co.kr/page/view/2026061109462597190" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+
+    <article class="card" data-s="end">
+      <span class="badge end">종료 (2026 봄)</span>
+      <h2>여행가는 봄</h2>
+      <dl>
+        <dt>혜택</dt><dd>철도·항공 할인, 숙박 할인페스타(연박 할인권 신설) 등</dd>
+        <dt>주관</dt><dd>문화체육관광부·한국관광공사</dd>
+      </dl>
+      <a href="https://www.newdaily.co.kr/site/data/html/2026/03/16/2026031600029.html" target="_blank" rel="noopener">자세히 보기 →</a>
+    </article>
+  </section>
+
+  <p class="note">
+    ⚠ 이 페이지는 언론·블로그·공공 안내 자료를 검색해 정리한 것이며 공식 공고가 아닙니다. 대상·금액·기한은 달라질 수 있으니 신청 전 문화체육관광부, 한국관광공사, 각 사업 공식 누리집에서 최신 내용을 확인하세요. 2027년 사업 일정은 아직 확인되지 않았습니다.
+  </p>
+</main>
+<footer>kor_T · 정부 지원 여행 정보</footer>
+
+<script>
+  const btns = document.querySelectorAll('#filters button');
+  const cards = document.querySelectorAll('#grid .card');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    cards.forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.s !== b.dataset.f));
+  }));
+</script>
+</body>
+</html>
